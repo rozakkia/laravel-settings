@@ -101,3 +101,7 @@ server keeps its own cache and the others keep serving old values.
 composer install
 vendor/bin/pest
 ```
+
+## Versioning
+
+While on 0.x, a minor release (`0.2` → `0.3`) may be breaking; a patch release (`0.3.0` → `0.3.1`) never is. Every release gets a `CHANGELOG.md` entry, and every breaking release gets a section in `UPGRADE.md`. Tags are never moved or deleted once created: a fix after a release ships as a new patch release (`0.3.1`) with its own `CHANGELOG.md` entry, so a `composer.lock` that pins a tag keeps getting the same code.
