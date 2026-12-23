@@ -36,6 +36,9 @@ jobs:
           coverage: none
 
       - name: Install dependencies
+        env:
+          # Laravel 11 is end of life with open advisories, so Composer refuses it by default.
+          COMPOSER_NO_BLOCKING: ${{ matrix.laravel == '11' && '1' || '0' }}
         run: composer update --no-interaction --prefer-dist --with "orchestra/testbench:^${{ matrix.testbench }}.0" --with "illuminate/support:^${{ matrix.laravel }}.0"
 
       - run: vendor/bin/pest
